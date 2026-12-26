@@ -1,0 +1,1 @@
+from app.db.adapters import postgres  # noqa: F401
