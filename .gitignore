@@ -1,2 +1,32 @@
 
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+
+# Linting and formatting
+.ruff_cache/
+
+# Environment variables and secrets
 .env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Local project context
+project_context.md
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+project_context.md
