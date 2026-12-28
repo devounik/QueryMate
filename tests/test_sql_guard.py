@@ -12,7 +12,7 @@ guard = SqlglotGuard()
     "SELECT * FROM orders WHERE note = 'drop table'",
 ])
 def test_allows_select(sql):
-    assert guard.validate(sql)
+    assert guard.validate(sql, "postgres")
 
 
 @pytest.mark.parametrize("sql", [
@@ -33,4 +33,4 @@ def test_allows_select(sql):
 ])
 def test_rejects_unsafe(sql):
     with pytest.raises(UnsafeQueryError):
-        guard.validate(sql)
+        guard.validate(sql, "postgres")

@@ -17,12 +17,9 @@ BLOCKED_FUNCTIONS = {"set_config", "query_to_xml", "nextval", "setval"}
 
 
 class SqlglotGuard:
-    def __init__(self, dialect: str = "postgres") -> None:
-        self.dialect = dialect
-
-    def validate(self, sql: str) -> str:
+    def validate(self, sql: str, dialect: str) -> str:
         try:
-            statements = [s for s in sqlglot.parse(sql, read=self.dialect) if s]
+            statements = [s for s in sqlglot.parse(sql, read=dialect) if s]
         except SqlglotError as error:
             raise UnsafeQueryError("Could not parse SQL") from error
 
@@ -45,4 +42,4 @@ class SqlglotGuard:
             ):
                 raise UnsafeQueryError("System tables are not allowed")
 
-        return tree.sql(dialect=self.dialect)
+        return tree.sql(dialect=dialect)
